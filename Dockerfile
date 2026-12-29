@@ -24,9 +24,6 @@ RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/
 WORKDIR /app
 COPY --from=backend /app/rustdesk-address-book .
 COPY --from=backend /app/migrations/ migrations/
-RUN mkdir -p /data && chown -R rustdesk:rustdesk /app /data
-# Non-root: the process must not run as root.
-USER rustdesk
 EXPOSE 21114
 ENV RUSTDESK_AB_DB_PATH=/data/db.sqlite3
 VOLUME /data
